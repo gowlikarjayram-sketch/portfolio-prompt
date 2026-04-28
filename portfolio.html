@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayram Portfolio 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#0f172a,#020617);
+  color:white;
+}
+
+/* Navbar */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:18px 10%;
+}
+
+nav h1{
+  color:#22c55e;
+}
+
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#22c55e;
+}
+
+/* Sections */
+section{
+  padding:100px 10%;
+  min-height:100vh;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero img{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  border:4px solid #22c55e;
+  margin-bottom:20px;
+}
+
+.hero h2{
+  font-size:40px;
+}
+
+.highlight{
+  color:#22c55e;
+}
+
+.typing{
+  margin-top:10px;
+  color:#94a3b8;
+}
+
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  background:#22c55e;
+  color:white;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* About */
+.about{
+  text-align:center;
+  max-width:700px;
+  margin:auto;
+  line-height:1.6;
+}
+
+/* Skills */
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.skill{
+  background:#111827;
+  padding:20px;
+  border-radius:10px;
+  width:120px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.skill:hover{
+  transform:translateY(-10px);
+  background:#22c55e;
+  color:white;
+}
+
+/* Projects */
+.projects{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.project{
+  width:250px;
+  padding:20px;
+  background:#111827;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.project:hover{
+  transform:scale(1.05);
+  background:#22c55e;
+  color:black;
+}
+
+/* Contact */
+.contact{
+  text-align:center;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#020617;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <h1>Jayram</h1>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <img src="jayram.jpeg" alt="profile">
+  <h2>Hi, I'm <span class="highlight">Jayram</span></h2>
+  <p> Full Stack developer</p>
+  <div class="typing" id="typing"></div>
+  <a href="#projects" class="btn">Explore Projects</a>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2 class="highlight" style="text-align:center;">About Me</h2>
+  <p class="about">
+    I'm Jayram from Medchal district. I am passionate about web development
+    and continuously improving my skills in HTML, CSS, and JavaScript.
+    I enjoy creating modern, user-friendly websites and aim to become a
+    full-stack developer in the future.
+  </p>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2 class="highlight" style="text-align:center;">Skills</h2>
+  <div class="skills">
+
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Git</div>
+
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2 class="highlight" style="text-align:center;">Projects</h2>
+
+  <div class="projects">
+    <div class="project">
+      <h3>Ecosphere</h3>
+      <p>Marketplace for scrap buying & selling</p>
+    </div>
+
+    <div class="project">
+      <h3>AI Classifier</h3>
+      <p>Image classification using AI tools</p>
+    </div>
+
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>Personal responsive portfolio design</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <h2 class="highlight">Contact</h2>
+  <p>Email: gowlikarjayram@gmail.com</p>
+  <p>Phone: 8247584322</p>
+</section>
+
+<footer>
+  <p>© 2026 Jayram | All Rights Reserved</p>
+</footer>
+
+<script>
+// typing effect
+const text = ["Web Developer", "UI Designer", "Future Full Stack Dev"];
+let i = 0, j = 0;
+let current = "";
+let isDeleting = false;
+
+function type(){
+  current = text[i];
+  
+  if(!isDeleting){
+    document.getElementById("typing").innerHTML = current.substring(0,j++);
+    if(j > current.length){
+      isDeleting = true;
+      setTimeout(type,1000);
+      return;
+    }
+  } else {
+    document.getElementById("typing").innerHTML = current.substring(0,j--);
+    if(j < 0){
+      isDeleting = false;
+      i = (i+1) % text.length;
+    }
+  }
+  setTimeout(type,100);
+}
+
+type();
+</script>
+
+</body>
+</html>
